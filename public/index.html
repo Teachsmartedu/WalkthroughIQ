@@ -1278,8 +1278,35 @@
             suggestedTags: ['Pacing Calendar Aligned', 'Timer Used', 'Time Reserved for Practice and DOL']
           },
           {
-            id: 'questions_tasks',
+            id: 'explicit_model',
             number: 4,
+            name: 'Explicit Model',
+            domainId: 'domain_inst',
+            domainName: 'Instructional Delivery',
+            descriptor: 'The teacher explicitly models historical thinking and reasoning through think-alouds, showing students how to analyze sources, interpret maps and timelines, and use evidence to explain historical events. The teacher makes clear connections within and across grade-level content.',
+            lookFors: [
+              'The teacher shows lesson internalization by explaining content accurately and modeling historical reasoning through a think-aloud.',
+              'The teacher uses data findings and backward design to focus instruction on what students need to know and do.',
+              'The teacher conveys instructional urgency by shifting tone or pausing to emphasize key ideas and using choral response to have students repeat key terms or phrases together.'
+            ],
+            suggestedTags: ['Historical Think-Aloud', 'Lesson Internalization', 'Instructional Urgency']
+          },
+          {
+            id: 'academic_language',
+            number: 5,
+            name: 'Academic Language',
+            domainId: 'domain_inst',
+            domainName: 'Instructional Delivery',
+            descriptor: 'The teacher uses accurate and precise social studies vocabulary and concepts when explaining content.',
+            lookFors: [
+              'The teacher uses precise social studies terms in context, addresses misconceptions about their meaning, and models accurate pronunciation through choral repetition ("Repeat after me").',
+              'The teacher reinforces key terms by writing them on the board, having students record them, or pointing to them on the TeachSmart Word Wall while explaining the content.'
+            ],
+            suggestedTags: ['Precise SS Vocabulary', 'Choral Repetition', 'Word Wall Referenced']
+          },
+          {
+            id: 'questions_tasks',
+            number: 6,
             name: 'Questions & Tasks',
             domainId: 'domain_inst',
             domainName: 'Instructional Delivery',
@@ -1291,7 +1318,7 @@
           },
           {
             id: 'frequent_practice',
-            number: 5,
+            number: 7,
             name: 'Frequent Practice',
             domainId: 'domain_inst',
             domainName: 'Instructional Delivery',
@@ -1305,7 +1332,7 @@
           },
           {
             id: 'breadth_practice',
-            number: 6,
+            number: 8,
             name: 'Breadth of Practice',
             domainId: 'domain_inst',
             domainName: 'Instructional Delivery',
@@ -1313,13 +1340,14 @@
             lookFors: [
               'All students actively participate in content practice through gestures, songs or chants, choral responses, written responses, or response signals.',
               'The teacher structures Think-Pair-Share so both partners take a turn explaining their thinking using Partner A/B roles.',
-              'The teacher scans responses across the room and listens to multiple pairs to check whose thinking is visible and who still needs a prompt to participate.'
+              'The teacher scans responses across the room and listens to multiple pairs to check whose thinking is visible and who still needs a prompt to participate.',
+              'The teacher gives students opportunities to practice and show their understanding through speaking, listening, reading, and writing.'
             ],
             suggestedTags: ['Both Partners Share (A/B)', 'Full-Room Scan', '100% Thinking Visible']
           },
           {
             id: 'depth_practice',
-            number: 7,
+            number: 9,
             name: 'Depth of Practice',
             domainId: 'domain_inst',
             domainName: 'Instructional Delivery',
@@ -1341,7 +1369,7 @@
         components: [
           {
             id: 'cfu',
-            number: 8,
+            number: 10,
             name: 'Checks for Understanding',
             domainId: 'domain_mon',
             domainName: 'Monitoring & Responding',
@@ -1355,7 +1383,7 @@
           },
           {
             id: 'monitoring',
-            number: 9,
+            number: 11,
             name: 'Monitoring',
             domainId: 'domain_mon',
             domainName: 'Monitoring & Responding',
@@ -1370,7 +1398,7 @@
           },
           {
             id: 'responding',
-            number: 10,
+            number: 12,
             name: 'Responding',
             domainId: 'domain_mon',
             domainName: 'Monitoring & Responding',
@@ -1788,7 +1816,7 @@
               </div>
               <h1 class="hero-title">WalkthroughIQ Command Center</h1>
               <p class="hero-desc">
-                Launch non-linear classroom observations in a dedicated tab, capture evidence tags and classroom artifacts offline, and track teacher growth across all 10 G8 Social Studies rubric components.
+                Launch non-linear classroom observations in a dedicated tab, capture evidence tags and classroom artifacts offline, and track teacher growth across all ${ALL_COMPONENTS.length} G8 Social Studies rubric components.
               </p>
             </div>
 
@@ -2115,8 +2143,8 @@
           <div class="card">
             <div class="card-header">
               <div>
-                <h2 class="card-title">Spreadsheet Matrix View — All 10 Rubric Components</h2>
-                <p class="card-subtitle">Score all 10 components on one screen without switching tabs; expand G8 SS Look-Fors inline as needed</p>
+                <h2 class="card-title">Spreadsheet Matrix View — All ${ALL_COMPONENTS.length} Rubric Components</h2>
+                <p class="card-subtitle">Score all ${ALL_COMPONENTS.length} components on one screen without switching tabs; expand G8 SS Look-Fors inline as needed</p>
               </div>
               <button type="button" class="btn btn-soft-indigo btn-sm" onclick="toggleAllMatrixLookFors()">Toggle All Look-Fors</button>
             </div>
@@ -2660,7 +2688,7 @@
               <div>
                 <label class="field-label">Specific Component</label>
                 <select class="select" onchange="state.analyticsFilter.component = this.value; renderApp();">
-                  <option value="ALL">All Components (10)</option>
+                  <option value="ALL">All Components (${ALL_COMPONENTS.length})</option>
                   ${ALL_COMPONENTS.map(c => `<option value="${c.id}" ${af.component === c.id ? 'selected' : ''}>${c.number}. ${escapeHtml(c.name)}</option>`).join('')}
                 </select>
               </div>
